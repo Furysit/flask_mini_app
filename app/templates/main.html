@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="main">
+    <div class="buttons_div">
+        <h1>Нажатий: <span id="count">0</span></h1>
+    <button class="btn" id="clickOneBtn">Клик +1</button>
+    <button class="btn" id="clickFiveBtn"> Клик +5</button>
+    <button class="btn" id="minusThreeBtn">Клик -3</button>
+    </div>
+    <div class="reset">
+        <button class="btn" id="resetBtn">Сброс</button>
+    </div>
+</div>
+
+<script>
+const clickOne_btn = document.getElementById('clickOneBtn');
+const clickFive_btn = document.getElementById('clickFiveBtn');
+const minusThree_btn = document.getElementById('minusThreeBtn')
+const reset_btn = document.getElementById('resetBtn');
+const count = document.getElementById('count');
+
+
+clickOne_btn.addEventListener('click', async () => {
+    const res = await fetch('/click_one', { method: 'POST' });
+    const data = await res.json();
+    count.textContent = data.clicks;    
+});
+
+clickFive_btn.addEventListener('click', async () => {
+    const res = await fetch('/click_five', { method: 'POST' });
+    const data = await res.json();
+    count.textContent = data.clicks;    
+});
+
+minusThree_btn.addEventListener('click', async () =>{
+    const res = await fetch('/minus_three', {method: 'POST'});
+    const data = await res.json();
+    count.textContent = data.clicks;
+})
+
+reset_btn.addEventListener('click', async () => {
+    const res = await fetch('/reset', {method: 'POST'});
+    const data = await res.json();
+    count.textContent = data.clicks;
+})
+</script>
+
+{% endblock %}
